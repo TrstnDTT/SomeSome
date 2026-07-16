@@ -9,6 +9,28 @@ This program is like a **magic translator machine**! It takes a number written i
 
 ---
 
+## 👽 How does the machine know which base is which?
+
+The computer doesn't know bases by names like "Binary" or "Hexadecimal." Instead, it uses **alphabets (strings of symbols)**.
+
+### 1. Finding the Base Size (Counting the Letters)
+The machine figures out the base size simply by **counting how many letters are in the language's alphabet**:
+*   If the language is `"01"`, it has **2** letters. The machine says: *"Aha! This is Base-2 (Binary)!"*
+*   If the language is `"0123456789"`, it has **10** letters. The machine says: *"This is Base-10 (Decimal)!"*
+*   If the language is `"poneyvif"`, it has **8** letters. The machine says: *"This is Base-8 (Octal)!"*
+
+### 2. Finding the Value of a Letter (The Index)
+To know what value an alien letter has, the machine looks at its **position (index)** in the alphabet list, starting from **0**:
+*   In the alphabet `"0123456789ABCDEF"`, where is `'C'`? 
+    *   It sits at index **12** (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A=10, B=11, C=12).
+    *   So, the letter `'C'` is worth **12** candies!
+*   In the alphabet `"poneyvif"`, where is `'n'`?
+    *   `'p'` is at index 0 $\rightarrow$ worth **0** candies.
+    *   `'o'` is at index 1 $\rightarrow$ worth **1** candy.
+    *   `'n'` is at index 2 $\rightarrow$ worth **2** candies.
+
+---
+
 ## The Files
 *   **[ft_convert_base.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base.c)**: Contains the main magic machine (`ft_convert_base`) and the functions that package the candies into the new alien language.
 *   **[ft_convert_base2.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base2.c)**: Contains helper tools that check if the alien languages make sense and read the old alien numbers.
