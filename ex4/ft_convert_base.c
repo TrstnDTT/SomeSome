@@ -78,3 +78,24 @@ char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
 	val = ft_atoi_base(nbr, base_from, base_from_len);
 	return (ft_itoa_base(val, base_to, base_to_len));
 }
+
+#include <stdio.h>
+
+int	main(void)
+{
+	char	*res;
+
+	res = ft_convert_base("1010", "01", "0123456789");
+	printf("convert(\"1010\", \"01\", \"0123456789\") -> %s\n", res);
+	free(res);
+	res = ft_convert_base("   +--1010", "01", "0123456789");
+	printf("convert(\"   +--1010\", \"01\", \"0123456789\") -> %s\n", res);
+	free(res);
+	res = ft_convert_base("42", "0123456789", "0123456789ABCDEF");
+	printf("convert(\"42\", \"0123456789\", \"0123456789ABCDEF\") -> %s\n", res);
+	free(res);
+	res = ft_convert_base("-2147483648", "0123456789", "0123456789");
+	printf("convert(\"-2147483648\", \"0123456789\", \"0123456789\") -> %s\n", res);
+	free(res);
+	return (0);
+}
