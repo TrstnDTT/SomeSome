@@ -4,8 +4,8 @@
 `ft_convert_base` is a C function that converts the string representation of a number in a given source base (`base_from`) into its string representation in a destination base (`base_to`). 
 
 The exercise is split into two files:
-*   **[ft_convert_base.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base.c)**: Contains the main entry point `ft_convert_base` and the helper functions responsible for converting integers to their string representation in the target base (`ft_itoa_base`, `get_nbr_len`).
-*   **[ft_convert_base2.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base2.c)**: Contains helper functions for base validation (`check_base`), indexing base characters (`get_index`), and parsing the input string into a standard integer (`ft_atoi_base`).
+*   **[ft_convert_base.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base.c)**: Contains the main entry point `ft_convert_base` and the helper functions responsible for converting integers to their string representation in the target base.
+*   **[ft_convert_base2.c](file:///Users/tristan/pool/current/memoryshiu/ex4/ft_convert_base2.c)**: Contains helper functions for base validation, indexing, and parsing the input string into a standard integer.
 
 ---
 
@@ -16,58 +16,39 @@ char *ft_convert_base(char *nbr, char *base_from, char *base_to);
 
 ---
 
-## How It Works Under the Hood
+## Function Breakdown: Why Each Function Is Needed
 
-The conversion is accomplished in three distinct steps:
-
-### 1. Base Validation
-Before any parsing or conversion can occur, both `base_from` and `base_to` must be checked for validity using the `check_base` function. A base is considered **invalid** if it:
-*   Has a length of less than 2 characters.
-*   Contains any duplicate characters.
-*   Contains any whitespace characters (`' '`, `'\t'`, `'\n'`, `'\v'`, `'\f'`, `'\r'`).
-*   Contains the characters `+` or `-`.
-
-If either base is invalid, `ft_convert_base` returns `NULL`.
-
-### 2. Base-to-Integer Parsing (`ft_atoi_base`)
-The input string `nbr` is converted to a signed 32-bit integer:
-*   **Whitespace Skip**: The function skips any leading whitespace characters.
-*   **Sign Parsing**: Multiple `+` and `-` signs are processed. An odd count of `-` signs indicates that the number is negative.
-*   **Value Accumulation**: Starting from the first valid base character, the digits are read and converted to their decimal integer values. Parsing stops at the first character that is not part of `base_from`.
-
-### 3. Integer-to-Base Formatting (`ft_itoa_base`)
-The integer value is formatted into the destination base:
-*   **Length Calculation**: We determine the exact number of characters needed for the string representation of the number in `base_to`, including a `-` sign (if negative) and the null-terminator `\0`.
-*   **Memory Allocation**: Memory is dynamically allocated for the string using `malloc`.
-*   **Base Representation**: The integer is mapped into the target base characters using modulo (`%`) and division (`/`) operations from right to left.
-*   **Sign Handling**: Negative numbers are prefixed with a single `-` character.
+| Function | File | Why It Is Needed |
+| :--- | :--- | :--- |
+| `check_base` | `ft_convert_base2.c` | Verifies that a base complies with the rules (length $\ge 2$, no duplicates, no signs/whitespaces). If a base is invalid, we must fail immediately. |
+| `get_index` | `ft_convert_base2.c` | Maps a character from the input string to its numerical value in the base (e.g., mapping `'A'` to `10` in hex). |
+| `ft_atoi_base` | `ft_convert_base2.c` | Parses the input string, handles whitespaces and signs, and accumulates the base digits into a standard decimal integer (`int`). |
+| `get_nbr_len` | `ft_convert_base.c` | Determines the exact number of characters required for the formatted string representation in the target base, allowing us to perform a safe `malloc`. |
+| `ft_itoa_base` | `ft_convert_base.c` | Allocates memory and converts the parsed decimal integer back into a string represented in the destination base. |
+| `ft_convert_base` | `ft_convert_base.c` | The orchestrator/entry point of the program. It coordinates validation, parsing, formatting, and return memory management. |
 
 ---
 
-## Directory Structure
-```text
-ex4/
-├── ft_convert_base.c   # Main logic, length calculations, itoa_base
-└── ft_convert_base2.c  # Base checking, character indexing, atoi_base
-```
+## Recommended Implementation Order (If Redoing)
 
----
+If you were to rewrite or redo this project from scratch, implement and test the functions in the following order to build upon verified modules:
 
-## Example Usage
-Here are standard conversions performed by this code:
+### 1. Base Validation (`check_base` & `get_index`)
+*   **Why first**: These are utility functions with zero external dependencies. Getting these right guarantees that any base you parse or format later is guaranteed to be valid.
+*   **Testing**: Test invalid bases (empty, duplicates, containing `+`/`-`/spaces) and valid bases of various lengths.
 
-| Input String (`nbr`) | Source Base (`base_from`) | Destination Base (`base_to`) | Output String |
-| :--- | :--- | :--- | :--- |
-| `"1010"` | `"01"` (Binary) | `"0123456789"` (Decimal) | `"10"` |
-| `"   +--1010"` | `"01"` (Binary) | `"0123456789"` (Decimal) | `"10"` |
-| `"42"` | `"0123456789"` (Decimal) | `"0123456789ABCDEF"` (Hex) | `"2A"` |
-| `"-42"` | `"0123456789"` (Decimal) | `"0123456789ABCDEF"` (Hex) | `"-2A"` |
-| `"poney"` | `"poneyvif"` (Octal) | `"0123456789"` (Decimal) | `"668"` |
+### 2. Base Parsing (`ft_atoi_base`)
+*   **Why second**: Translating the input string to a standard integer is the first half of the logic. It depends on `check_base` and `get_index`. Once written, you can print/test the parsed integer values in standard decimal to confirm accuracy.
+*   **Testing**: Test inputs with multiple signs (`+---10`), whitespaces, and boundary numbers (like `2147483647`).
 
----
+### 3. Length Calculation (`get_nbr_len`)
+*   **Why third**: Necessary before writing `ft_itoa_base` because you cannot safely allocate memory without knowing the required string size.
+*   **Testing**: Verify string lengths for positive numbers, negative numbers, and `0`.
 
-## Compilation & Testing
-To compile these files, use any standard C compiler (e.g. `gcc` or `clang`):
-```bash
-gcc -Wall -Wextra -Werror ft_convert_base.c ft_convert_base2.c main.c -o convert_base
-```
+### 4. Integer Formatting (`ft_itoa_base`)
+*   **Why fourth**: This is the second half of the logic, converting a decimal integer to the destination base string. It depends on `get_nbr_len` and standard base math (modulo and division).
+*   **Testing**: Test converting numbers (positive, negative, zero, and `INT_MIN`) into binary, octal, decimal, and hexadecimal.
+
+### 5. Program Orchestrator (`ft_convert_base`)
+*   **Why last**: Integrates the validation, parsing, and formatting modules into a unified flow.
+*   **Testing**: Run end-to-end integration tests (e.g., converting hex directly to binary).
