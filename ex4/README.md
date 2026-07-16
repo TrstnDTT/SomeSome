@@ -19,15 +19,21 @@ The machine figures out the base size simply by **counting how many letters are 
 *   If the language is `"0123456789"`, it has **10** letters. The machine says: *"This is Base-10 (Decimal)!"*
 *   If the language is `"poneyvif"`, it has **8** letters. The machine says: *"This is Base-8 (Octal)!"*
 
-### 2. Finding the Value of a Letter (The Index)
+### 2. Finding the Value of a Letter (The Position / Index)
 To know what value an alien letter has, the machine looks at its **position (index)** in the alphabet list, starting from **0**:
+*   **It's NOT the standard English A-to-Z alphabetical position!** It is the position inside **that specific base string** (the alphabet list we are given).
 *   In the alphabet `"0123456789ABCDEF"`, where is `'C'`? 
-    *   It sits at index **12** (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A=10, B=11, C=12).
+    *   It sits at position **12** (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A=10, B=11, C=12).
     *   So, the letter `'C'` is worth **12** candies!
-*   In the alphabet `"poneyvif"`, where is `'n'`?
-    *   `'p'` is at index 0 $\rightarrow$ worth **0** candies.
-    *   `'o'` is at index 1 $\rightarrow$ worth **1** candy.
-    *   `'n'` is at index 2 $\rightarrow$ worth **2** candies.
+*   In the custom alphabet `"poneyvif"`, where is `'n'`?
+    *   `'p'` is at position 0 $\rightarrow$ worth **0** candies.
+    *   `'o'` is at position 1 $\rightarrow$ worth **1** candy.
+    *   `'n'` is at position 2 $\rightarrow$ worth **2** candies.
+
+### 3. What is Base-10? Digits or Alphabet?
+*   In daily life, Base-10 uses **only digits**: `"0123456789"`.
+*   But in programming, a base is just a list of symbols. **Base-10 simply means "any list of 10 unique symbols."**
+*   For example, if you gave the machine the alphabet `"ABCDEFGHIJ"` (length 10), `'C'` is position 2 and `'A'` is position 0. The number **20** would be written as **`"CA"`**!
 
 ---
 
